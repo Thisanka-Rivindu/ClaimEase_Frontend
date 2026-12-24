@@ -16,9 +16,11 @@ This repo is one of three sibling folders under `c:\Users\Asus\Desktop\projects\
 Read the relevant parts of both documents before building a feature.
 
 **Current state:**
-- Built: theme, layouts, routing with role guards, Axios instance with token refresh, login/logout, and a placeholder `HomePage` for each role.
-- Not built yet: every business page (policies, claims...) and the PWA setup.
-- To add a page: add its route in `routes/AppRoutes.jsx` under the role's `RoleRoute`, and its menu item in `components/layout/SideMenu.jsx`.
+- Built: theme, layouts, routing with role guards, Axios instance with token refresh, login/logout, role home pages, and policies (admin list, form and CSV import; policyholder's own policies).
+- Not built yet: every other business page (claims...) and the PWA setup.
+- To add a page: add its path to `constants/routePaths.js`, its lazy route to `ROLE_PAGES` in `routes/AppRoutes.jsx`, and its menu entry to `constants/menuItems.js` (also shown on the home page).
+- Load page data with `useApi(useCallback(...))`, and show `LoadError` with a retry when it fails.
+- Forms: use the `Formik*` fields in `components/forms/`. Pass backend field errors through `toFormikErrors`. Use `ReasonModal` for actions that need a reason.
 - API errors reject with `{ status, code, message, errors }`. The message is shown automatically; pass `skipErrorMessage: true` in the request config to show it yourself.
 - Brand colours are set in both `src/theme.js` (AntD) and `src/styles/index.css` (Tailwind). Keep them in step.
 
