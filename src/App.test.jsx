@@ -76,6 +76,43 @@ describe('App login and routing', () => {
     expect(await screen.findByText('Page not found')).toBeTruthy()
   })
 
+  it('makes users replace a temporary password before anything else', async () => {
+    const temporary = { ...session, user: { ...officer, mustChangePassword: true } }
+    const changed = { ...session, accessToken: 'b' }
+    calls = fakeBackend(({ url, body }) => {
+      if (url !== '/account/change-password') return ok(null)
+      return body.currentPassword === 'temp1234'
+        ? ok(changed)
+        : fail(400, 'Some fields are invalid', { currentPassword: 'This is not your current password' })
+    })
+    saveSession(temporary)
+    open('/officer')
+
+    const user = userEvent.setup()
+    const current = await screen.findByLabelText('Temporary password')
+    await user.type(current, 'wrong')
+    await user.type(screen.getByLabelText('New password'), 'MyOwn@6789')
+    await user.type(screen.getByLabelText('Confirm new password'), 'different')
+    await user.click(screen.getByRole('button', { name: 'Save password' }))
+    expect(await screen.findByText('The passwords do not match')).toBeTruthy()
+    expect(calls).toHaveLength(0)
+
+    await user.clear(screen.getByLabelText('Confirm new password'))
+    await user.type(screen.getByLabelText('Confirm new password'), 'MyOwn@6789')
+    await user.click(screen.getByRole('button', { name: /Save password$/ }))
+    expect(await screen.findByText('This is not your current password')).toBeTruthy()
+
+    await user.clear(current)
+    await user.type(current, 'temp1234')
+    await user.click(screen.getByRole('button', { name: /Save password$/ }))
+    expect(await screen.findByText(/Nimal Perera/, { selector: 'h1' })).toBeTruthy()
+    expect(calls.at(-1)).toMatchObject({
+      token: 'a',
+      body: { currentPassword: 'temp1234', newPassword: 'MyOwn@6789' },
+    })
+    expect(getSession().accessToken).toBe('b')
+  })
+
   it('logs out and cancels the refresh token', async () => {
     saveSession(session)
     open('/officer')

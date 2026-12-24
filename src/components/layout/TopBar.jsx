@@ -1,9 +1,12 @@
-import { LogoutOutlined, MenuOutlined, UserOutlined } from '@ant-design/icons'
+import { LockOutlined, LogoutOutlined, MenuOutlined, UserOutlined } from '@ant-design/icons'
 import { Avatar, Button, Dropdown } from 'antd'
 import { ROLE_INFO } from '../../constants/roles'
 
-export default function TopBar({ user, onLogout, onOpenMenu }) {
-  const items = [{ key: 'logout', icon: <LogoutOutlined />, label: 'Log out', onClick: onLogout }]
+export default function TopBar({ user, onChangePassword, onLogout, onOpenMenu }) {
+  const items = [
+    { key: 'password', icon: <LockOutlined />, label: 'Change password', onClick: onChangePassword },
+    { key: 'logout', icon: <LogoutOutlined />, label: 'Log out', onClick: onLogout },
+  ]
 
   return (
     <header className="flex h-16 items-center justify-between border-0 border-b border-solid border-slate-200 bg-white px-4 lg:px-8">

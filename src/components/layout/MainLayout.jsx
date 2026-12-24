@@ -1,6 +1,7 @@
 import { Drawer, Skeleton } from 'antd'
 import { Suspense, useState } from 'react'
-import { Outlet } from 'react-router'
+import { Outlet, useNavigate } from 'react-router'
+import { PATHS } from '../../constants/routePaths'
 import { useAuth } from '../../hooks/useAuth'
 import Logo from '../common/Logo'
 import SideMenu from './SideMenu'
@@ -8,6 +9,7 @@ import TopBar from './TopBar'
 
 export default function MainLayout() {
   const { user, logout } = useAuth()
+  const navigate = useNavigate()
   const [menuOpen, setMenuOpen] = useState(false)
 
   return (
@@ -30,7 +32,12 @@ export default function MainLayout() {
         <SideMenu role={user.role} onNavigate={() => setMenuOpen(false)} />
       </Drawer>
       <div className="flex min-w-0 flex-1 flex-col">
-        <TopBar user={user} onLogout={logout} onOpenMenu={() => setMenuOpen(true)} />
+        <TopBar
+          user={user}
+          onChangePassword={() => navigate(PATHS.CHANGE_PASSWORD)}
+          onLogout={logout}
+          onOpenMenu={() => setMenuOpen(true)}
+        />
         <main className="mx-auto w-full max-w-7xl flex-1 p-4 lg:p-8">
           <Suspense fallback={<Skeleton active />}>
             <Outlet />

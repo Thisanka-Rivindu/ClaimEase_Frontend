@@ -36,6 +36,13 @@ export default function AuthProvider({ children }) {
     setUser(data.user)
   }, [])
 
+  // The backend ends every earlier session, so it sends back a new one
+  const changePassword = useCallback(async (passwords) => {
+    const { data } = await authApi.changePassword(passwords)
+    saveSession(data)
+    setUser(data.user)
+  }, [])
+
   const logout = useCallback(async () => {
     const refreshToken = getSession()?.refreshToken
     clearSession()
@@ -45,8 +52,8 @@ export default function AuthProvider({ children }) {
   }, [])
 
   const value = useMemo(
-    () => ({ user, isAuthenticated: Boolean(user), login, logout }),
-    [user, login, logout],
+    () => ({ user, isAuthenticated: Boolean(user), login, logout, changePassword }),
+    [user, login, logout, changePassword],
   )
   return <AuthContext value={value}>{children}</AuthContext>
 }

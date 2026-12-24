@@ -52,8 +52,8 @@ function toFormValues({ policyholder, vehicle, ...policy }) {
 const toOption = ({ id, fullName, nic, email }) => ({ value: id, label: `${fullName} (${nic ?? email})` })
 
 async function findPolicyholders(search) {
-  const { data } = await getUsers({ role: ROLES.POLICYHOLDER, search, size: 20 })
-  return data.content.filter((user) => user.status !== 'INACTIVE').map(toOption)
+  const { data } = await getUsers({ role: ROLES.POLICYHOLDER, status: 'ACTIVE', search, size: 20 })
+  return data.content.map(toOption)
 }
 
 function PolicyForm({ policy }) {
