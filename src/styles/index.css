@@ -1,0 +1,23 @@
+/* Tailwind without its base reset (preflight), which would override Ant Design */
+@layer theme, base, utilities;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+
+@theme {
+  /* Keep in step with src/theme.js */
+  --color-brand: #0f766e;
+  --color-brand-dark: #134e4a;
+}
+
+@layer base {
+  *,
+  ::before,
+  ::after {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  }
+}
