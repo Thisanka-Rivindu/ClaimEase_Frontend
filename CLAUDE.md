@@ -15,13 +15,12 @@ This repo is one of three sibling folders under `c:\Users\Asus\Desktop\projects\
 
 Read the relevant parts of both documents before building a feature.
 
-**Current state:** this repo is still the untouched Vite template. The target structure in `Docs/architecture.md` has not been created yet, and the libraries it needs are not installed yet:
-- Ant Design
-- Tailwind CSS v4
-- Axios
-- Formik + Yup
-- React Router
-- dayjs
+**Current state:**
+- Built: theme, layouts, routing with role guards, Axios instance with token refresh, login/logout, and a placeholder `HomePage` for each role.
+- Not built yet: every business page (policies, claims...) and the PWA setup.
+- To add a page: add its route in `routes/AppRoutes.jsx` under the role's `RoleRoute`, and its menu item in `components/layout/SideMenu.jsx`.
+- API errors reject with `{ status, code, message, errors }`. The message is shown automatically; pass `skipErrorMessage: true` in the request config to show it yourself.
+- Brand colours are set in both `src/theme.js` (AntD) and `src/styles/index.css` (Tailwind). Keep them in step.
 
 ## Git workflow (applies to this repo and the backend repo)
 
@@ -40,8 +39,7 @@ Read the relevant parts of both documents before building a feature.
 - `npm run build`: production build to `dist/`.
 - `npm run lint`: ESLint. Uses the flat config with JS recommended, react-hooks and react-refresh rules for `**/*.{js,jsx}`.
 - `npm run preview`: serve the built `dist/`.
-
-There is no test runner configured yet.
+- `npm test`: Vitest + React Testing Library. Use `fakeBackend` from `src/test/fakeBackend.js` to answer API calls.
 
 ## UI/UX standard
 
