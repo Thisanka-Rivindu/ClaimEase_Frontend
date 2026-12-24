@@ -1,4 +1,4 @@
-import { cleanup } from '@testing-library/react'
+import { cleanup, configure } from '@testing-library/react'
 import { afterEach, vi } from 'vitest'
 
 // Browser features that AntD needs and jsdom does not have
@@ -22,3 +22,6 @@ afterEach(() => {
   cleanup()
   localStorage.clear()
 })
+
+// Pages are loaded on demand, which can take a moment in tests
+configure({ asyncUtilTimeout: 5000 })

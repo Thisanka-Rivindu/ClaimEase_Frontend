@@ -13,5 +13,7 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: './src/test/setup.js',
     testTimeout: 15000,
+    // Several workers at once can run out of memory on an 8 GB machine
+    maxWorkers: 1,
   },
 })

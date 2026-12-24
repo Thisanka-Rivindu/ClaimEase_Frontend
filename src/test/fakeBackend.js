@@ -3,14 +3,16 @@ import api from '../api/axiosInstance'
 
 /**
  * Answers API calls in tests without a network. `handler` gets
- * { url, body, token } and returns { status, data }.
+ * { method, url, params, body, token } and returns { status, data }.
  */
 export function fakeBackend(handler) {
   const calls = []
   api.defaults.adapter = async (config) => {
     const call = {
+      method: config.method,
       url: config.url,
-      body: config.data ? JSON.parse(config.data) : undefined,
+      params: config.params,
+      body: typeof config.data === 'string' ? JSON.parse(config.data) : config.data,
       token: config.headers.Authorization?.replace('Bearer ', ''),
     }
     calls.push(call)
