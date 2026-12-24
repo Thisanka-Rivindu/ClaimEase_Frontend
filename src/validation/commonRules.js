@@ -9,6 +9,13 @@ export const registrationNo = Yup.string()
   .required('Enter the registration number')
   .matches(REGISTRATION_NO, 'Use a format like WP CAB-1234 or 65-1234')
 
+/** Old NIC (9 digits and V or X) or new NIC (12 digits). */
+export const nic = Yup.string().matches(/^\s*(\d{9}[vx]|\d{12})?\s*$/i, 'Use 9 digits and V or X, or 12 digits')
+
+export const mobilePhone = Yup.string()
+  .required('Enter the mobile number')
+  .matches(/^\s*07\d{8}\s*$/, 'Use a format like 0771234567')
+
 /** Rupee amount: up to 13 digits before the decimal point and 2 after. */
 export const lkrAmount = (message) =>
   Yup.number()

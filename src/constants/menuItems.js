@@ -1,4 +1,4 @@
-import { FileProtectOutlined, HomeOutlined } from '@ant-design/icons'
+import { FileProtectOutlined, HomeOutlined, TeamOutlined } from '@ant-design/icons'
 import { ROLE_INFO, ROLES } from './roles'
 import { PATHS } from './routePaths'
 
@@ -18,6 +18,12 @@ const PAGES = {
       label: 'Policies',
       description: 'Add, edit and import policies',
       Icon: FileProtectOutlined,
+    },
+    {
+      path: PATHS.ADMIN_USERS,
+      label: 'Users',
+      description: 'Add users and manage their access',
+      Icon: TeamOutlined,
     },
   ],
 }

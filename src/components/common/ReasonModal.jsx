@@ -4,7 +4,7 @@ import { reasonSchema } from '../../validation/policySchemas'
 import FormikInput from '../forms/FormikInput'
 
 /** Confirms an action that needs a reason. Stays open if `onConfirm` fails. */
-export default function ReasonModal({ open, title, description, confirmText, onConfirm, onClose }) {
+export default function ReasonModal({ open, title, description, confirmText, danger = true, onConfirm, onClose }) {
   async function handleSubmit({ reason }, { setErrors }) {
     try {
       await onConfirm(reason.trim())
@@ -20,7 +20,7 @@ export default function ReasonModal({ open, title, description, confirmText, onC
           open={open}
           title={title}
           okText={confirmText}
-          okButtonProps={{ danger: true }}
+          okButtonProps={{ danger }}
           confirmLoading={isSubmitting}
           onOk={submitForm}
           onCancel={onClose}
