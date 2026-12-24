@@ -1,5 +1,5 @@
-import { Drawer } from 'antd'
-import { useState } from 'react'
+import { Drawer, Skeleton } from 'antd'
+import { Suspense, useState } from 'react'
 import { Outlet } from 'react-router'
 import { useAuth } from '../../hooks/useAuth'
 import Logo from '../common/Logo'
@@ -32,7 +32,9 @@ export default function MainLayout() {
       <div className="flex min-w-0 flex-1 flex-col">
         <TopBar user={user} onLogout={logout} onOpenMenu={() => setMenuOpen(true)} />
         <main className="mx-auto w-full max-w-7xl flex-1 p-4 lg:p-8">
-          <Outlet />
+          <Suspense fallback={<Skeleton active />}>
+            <Outlet />
+          </Suspense>
         </main>
       </div>
     </div>

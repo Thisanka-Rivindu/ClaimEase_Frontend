@@ -1,3 +1,4 @@
+import { lazy } from 'react'
 import { Navigate, Route, Routes } from 'react-router'
 import AuthLayout from '../components/layout/AuthLayout'
 import MainLayout from '../components/layout/MainLayout'
@@ -11,6 +12,20 @@ import HomePage from '../pages/home/HomePage'
 import ProtectedRoute from './ProtectedRoute'
 import PublicOnlyRoute from './PublicOnlyRoute'
 import RoleRoute from './RoleRoute'
+
+// Loaded when first opened, to keep the first download small
+const PoliciesPage = lazy(() => import('../pages/admin/PoliciesPage'))
+const PolicyFormPage = lazy(() => import('../pages/admin/PolicyFormPage'))
+const MyPoliciesPage = lazy(() => import('../pages/policyholder/MyPoliciesPage'))
+
+const ROLE_PAGES = {
+  [ROLES.POLICYHOLDER]: [{ path: PATHS.MY_POLICIES, element: <MyPoliciesPage /> }],
+  [ROLES.ADMIN]: [
+    { path: PATHS.ADMIN_POLICIES, element: <PoliciesPage /> },
+    { path: PATHS.ADMIN_POLICY_NEW, element: <PolicyFormPage /> },
+    { path: PATHS.ADMIN_POLICY_EDIT, element: <PolicyFormPage /> },
+  ],
+}
 
 function RoleHomeRedirect() {
   const { user } = useAuth()
@@ -32,6 +47,9 @@ export default function AppRoutes() {
           {Object.values(ROLES).map((role) => (
             <Route key={role} path={ROLE_INFO[role].home} element={<RoleRoute allowedRoles={[role]} />}>
               <Route index element={<HomePage />} />
+              {ROLE_PAGES[role]?.map((page) => (
+                <Route key={page.path} {...page} />
+              ))}
             </Route>
           ))}
           <Route path={PATHS.FORBIDDEN} element={<ForbiddenPage />} />
